@@ -1,0 +1,95 @@
+# Shared OAS 3.1 components fragment for the opentmf error-code registry.
+#
+# Reference these schemas from a project API spec, e.g.:
+#   responses:
+#     "400":
+#       content:
+#         application/json:
+#           schema:
+#             $ref: "./opentmf-errors-oas31.yaml#/components/schemas/Error"
+#
+# The registry of code values lives in error-codes.json (same jar/package) and
+# in the CommonErrorCode enum; the catalog is append-only.
+components:
+  schemas:
+    Error:
+      type: object
+      description: >-
+        TMF-style error body. Both `code` and `status` carry the registry wire
+        value (`NNN.NNN-VV`); the HTTP response status is defined by the
+        registry entry, not by these fields.
+      required:
+        - code
+        - reason
+      properties:
+        code:
+          type: string
+          description: Registry error code, e.g. "400.422-99".
+          examples:
+            - "400.422-99"
+        reason:
+          type: string
+          description: Explanation of the reason for the error.
+        message:
+          type: string
+          description: Actionable remedy text.
+        status:
+          type: string
+          description: Same registry code value as `code`.
+          examples:
+            - "400.422-99"
+        referenceError:
+          type: string
+          format: uri
+          description: URI of documentation describing the error.
+        errorDetail:
+          type: array
+          description: >-
+            Per-item details for aggregate codes (e.g. "400.422-98",
+            "400.422-99"), each entry itself an Error.
+          items:
+            $ref: "#/components/schemas/Error"
+        "@baseType":
+          type: string
+          description: When sub-classing, the super-class name.
+        "@schemaLocation":
+          type: string
+          format: uri
+          description: URI to the schema describing this data structure.
+        "@type":
+          type: string
+          description: When sub-classing, the sub-class entity name.
+          examples:
+            - "Error"
+    ProblemDetail:
+      type: object
+      description: >-
+        RFC 9457 problem details body extended with the registry `code`. The
+        `type` member uses the dnext-generic error URN.
+      properties:
+        type:
+          type: string
+          format: uri
+          description: Error type URN, "urn:dnext:error:<code>".
+          examples:
+            - "urn:dnext:error:400.422-99"
+        title:
+          type: string
+          description: Formatted reason text of the registry entry.
+        status:
+          type: integer
+          description: HTTP status served with this error.
+          examples:
+            - 400
+        detail:
+          type: string
+          description: Instance-specific detail.
+        instance:
+          type: string
+          format: uri
+          description: URI identifying the specific occurrence.
+        code:
+          type: string
+          description: Registry error code, e.g. "400.422-99".
+          examples:
+            - "400.422-99"

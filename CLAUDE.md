@@ -7,7 +7,7 @@ including the full 59-code seed catalog and its review findings.
 
 ## Structure
 
-Multi-module Maven repo, groupId `org.opentmf`:
+Multi-module Maven repo, groupId `org.opentmf.errors`:
 
 - `opentmf-errors-core` — ZERO runtime deps (optionally jackson-annotations):
   `ErrorCode` interface, `CommonErrorCode` enum, generated `error-codes.json`,

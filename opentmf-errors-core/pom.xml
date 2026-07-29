@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.opentmf.errors</groupId>
+    <artifactId>opentmf-errors</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>opentmf-errors-core</artifactId>
+  <name>opentmf-errors-core</name>
+
+  <description>
+    The error-code registry contract: ErrorCode interface, CommonErrorCode
+    seed catalog, machine-readable error-codes.json, and the shared OAS 3.1
+    components fragment. Zero runtime dependencies.
+  </description>
+
+  <dependencies>
+    <!-- Test Scope Dependencies -->
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+</project>

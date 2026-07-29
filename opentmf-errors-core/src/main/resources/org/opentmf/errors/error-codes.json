@@ -1,0 +1,415 @@
+[
+  {
+    "name": "DRY_RUN_SUCCESS",
+    "code": "200.200-99",
+    "httpStatus": 200,
+    "reasonTemplate": "Processable Payload - Business Rule Validations successfully executed.",
+    "remedy": "Request can be submitted without x-dry-run header to perform actual operation."
+  },
+  {
+    "name": "UNAUTHORIZED",
+    "code": "400.401",
+    "httpStatus": 401,
+    "reasonTemplate": "Missing/invalid authentication or missing http-Request Header field: \"Authorization\"",
+    "remedy": "Repeat the request with a new or replaced http-Request Header field: \"Authorization\""
+  },
+  {
+    "name": "FORBIDDEN",
+    "code": "400.403",
+    "httpStatus": 403,
+    "reasonTemplate": "Invalid/Insufficient authorization and credentials to perform the requested operation on the given resource",
+    "remedy": "Repeat the request with new or replaced credentials/roles"
+  },
+  {
+    "name": "NOT_FOUND",
+    "code": "400.404",
+    "httpStatus": 404,
+    "reasonTemplate": "The server has not found anything matching the Request-URI",
+    "remedy": "Repeat the request with new or updated Request-URI"
+  },
+  {
+    "name": "REFERENCE_NOT_FOUND",
+    "code": "400.404-1",
+    "httpStatus": 400,
+    "reasonTemplate": "Referenced value of: {fieldName} with id {value} must be created first",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "METHOD_NOT_ALLOWED",
+    "code": "400.405",
+    "httpStatus": 405,
+    "reasonTemplate": "The http-method {method} is not allowed for the {resource} in the Request-URI",
+    "remedy": "Repeat the request with supported http-method as per API specification"
+  },
+  {
+    "name": "NOT_ACCEPTABLE",
+    "code": "400.406",
+    "httpStatus": 406,
+    "reasonTemplate": "Not Acceptable. Operation condition failed.",
+    "remedy": "Operation condition failed."
+  },
+  {
+    "name": "NOT_ACCEPTABLE_ACCEPT_HEADER",
+    "code": "400.406-1",
+    "httpStatus": 400,
+    "reasonTemplate": "Not Acceptable. Missing/unsupported value in http-Request Header field: \"Accept\"",
+    "remedy": "Resubmit the request with supported Media Type in http-Request Header field: \"Accept\", such as \"application/json\""
+  },
+  {
+    "name": "NOT_ACCEPTABLE_CONTENT_TYPE_HEADER",
+    "code": "400.406-2",
+    "httpStatus": 400,
+    "reasonTemplate": "Missing/unsupported value in http-Request Header field: \"Content-Type\" for POST, PUT and/or PATCH",
+    "remedy": "Resubmit the request with supported Media Type in http-Request Header field: \"Content-Type\""
+  },
+  {
+    "name": "NOT_ACCEPTABLE_HEADER",
+    "code": "400.406-3",
+    "httpStatus": 400,
+    "reasonTemplate": "Not Acceptable. Missing/unsupported value in http-Request Header field: {headerName}",
+    "remedy": "Resubmit the request with supported header value. Current Value: {currentValue}"
+  },
+  {
+    "name": "CONFLICTING_VALIDATION_HEADERS",
+    "code": "400.406-4",
+    "httpStatus": 400,
+    "reasonTemplate": "Not Acceptable. Conflicting validation headers.",
+    "remedy": "Both X-Business-Validation-Off and X-Dry-Run headers cannot be set true at the same time."
+  },
+  {
+    "name": "CONFLICT",
+    "code": "400.409",
+    "httpStatus": 409,
+    "reasonTemplate": "The request could not be completed due to a conflict with the current state of the resource.",
+    "remedy": "Resubmit the request, after resolving the conflict or waiting for lock to be removed."
+  },
+  {
+    "name": "INVALID_IF_MATCH_HEADER",
+    "code": "400.412",
+    "httpStatus": 412,
+    "reasonTemplate": "The revision number of this {name} is invalid! Check your If-Match header",
+    "remedy": "Resubmit the request with valid/supported If-Match header."
+  },
+  {
+    "name": "PAYLOAD_TOO_LARGE",
+    "code": "400.413",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable or Unsupported Payload - Payload Too Large in Request Body",
+    "remedy": "Request Payload Too Long/Large and cannot be parsed/processed. Resubmit the request with syntactically correct and supported payload format."
+  },
+  {
+    "name": "URI_TOO_LONG",
+    "code": "400.414",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable or Unsupported Request URI. URI too long",
+    "remedy": "URI too long. Resubmit the request with valid/supported Request URI"
+  },
+  {
+    "name": "UNPROCESSABLE_PAYLOAD",
+    "code": "400.415",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable or Unsupported Payload - Syntax/Structural Error in Request Body",
+    "remedy": "The request body contains mal-formed (i.e., syntactically incorrect), erroneous context. In case of DELETE, GET operations Request Payload must NOT be provided. Resubmit the request with syntactically correct and supported payload format."
+  },
+  {
+    "name": "DUPLICATE_ID",
+    "code": "400.422-1",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Duplicate Key. Cannot create object. Entity with ID already exists.",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "UNPROCESSABLE_REQUEST_URI",
+    "code": "400.422-10",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable or Unsupported Request URI and/or Path Parameters",
+    "remedy": "The URL Path Parameter context contains mal-formed (i.e., syntactically incorrect), erroneous context. Resubmit the request with valid/supported Request URI"
+  },
+  {
+    "name": "INVALID_PATH_PARAMETER",
+    "code": "400.422-11",
+    "httpStatus": 400,
+    "reasonTemplate": "Request URI Path Parameter Problem in http-GET. Unsupported URL Path Parameter: {urlParameter}",
+    "remedy": "Resubmit the request with valid/supported Request URI"
+  },
+  {
+    "name": "INVALID_SORT_PARAMETER",
+    "code": "400.422-12",
+    "httpStatus": 400,
+    "reasonTemplate": "Request URI Path Parameter Value Problem in http-GET. Invalid/unsupported URL Path Parameter value for sort.",
+    "remedy": "Resubmit the request with valid/supported Request URI"
+  },
+  {
+    "name": "INVALID_PATH_PARAMETER_VALUE",
+    "code": "400.422-13",
+    "httpStatus": 400,
+    "reasonTemplate": "Request URI Path Parameter Value Problem in http-GET. Invalid/mal-formed URL Path Parameter for filter.",
+    "remedy": "Resubmit the request with valid/supported Request URI"
+  },
+  {
+    "name": "INVALID_FIELD_PARAMETER",
+    "code": "400.422-14",
+    "httpStatus": 400,
+    "reasonTemplate": "Request URI Path Parameter Value Problem in http-GET. Invalid/mal-formed URL Path Parameter for fields.",
+    "remedy": "Resubmit the request with valid/supported Request URI"
+  },
+  {
+    "name": "ADDITIONAL_FIELD",
+    "code": "400.422-15",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Additional Fields: {attributes}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INVALID_OBJECT_TYPE",
+    "code": "400.422-16",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body.",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INCONSISTENT_DATA",
+    "code": "400.422-17",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Invalid value: {value} for {attribute}. Inconsistent data",
+    "remedy": "Resubmit the request with valid/supported Request URI."
+  },
+  {
+    "name": "INVALID_BOOLEAN",
+    "code": "400.422-18",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Invalid value: {value} for {attribute}. Invalid Boolean",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "DUPLICATE_ID_AND_VERSION",
+    "code": "400.422-19",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Duplicate Key. Cannot create object. Entity with ID and Version already exists.",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "MISSING_REQUIRED_FIELD",
+    "code": "400.422-2",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Missing Mandatory Fields: {attributes}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "BLANK_MANDATORY_FIELD",
+    "code": "400.422-20",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Blank Mandatory Fields: {attributes}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INVALID_TOKEN_CLAIM",
+    "code": "400.422-21",
+    "httpStatus": 400,
+    "reasonTemplate": "Invalid Token - Claim Error in Token Value. Invalid/unsupported Token value.",
+    "remedy": "Resubmit the token with valid/supported token value."
+  },
+  {
+    "name": "NULLABLE_OR_NOT_BLANK_MANDATORY_FIELD",
+    "code": "400.422-22",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Mandatory Fields must be either null or non-blank: {attributes}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INVALID_URL_PARAMETER",
+    "code": "400.422-23",
+    "httpStatus": 400,
+    "reasonTemplate": "Request URI Path Parameter Problem in http-GET. Missing URL Path Parameter: {urlParameter}",
+    "remedy": "Resubmit the request with valid/supported Request URI"
+  },
+  {
+    "name": "UNSUPPORTED_EXTENSIONS_FILTER",
+    "code": "400.422-24",
+    "httpStatus": 400,
+    "reasonTemplate": "Invalid filtering attempt on 'extensions' field.",
+    "remedy": "Filtering on the 'extensions' field is only supported via JSONPath expressions."
+  },
+  {
+    "name": "INVALID_NUMERIC_VALUE_RANGE",
+    "code": "400.422-3",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Invalid value: {value} for {attribute}. MinValue: {minValue}, MaxValue: {maxValue}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INVALID_LENGTH",
+    "code": "400.422-4",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Invalid value: {value} for {attribute}. MinLength: {minValue}, MaxLength: {maxValue}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INVALID_REGEX",
+    "code": "400.422-5",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Invalid value: {value} for {attribute}. Must comply to regexp: {regExp}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INVALID_DATE",
+    "code": "400.422-6",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Invalid value: {value} for {attribute}. Invalid Date",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INVALID_NUMBER",
+    "code": "400.422-7",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Invalid value: {value} for {attribute}. Invalid Number",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INVALID_ENUMERATION",
+    "code": "400.422-8",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Validation Error in Request Body. Invalid value: {value} for {attribute}. Unsupported/Invalid Enumeration",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "INVALID_ID",
+    "code": "400.422-9",
+    "httpStatus": 400,
+    "reasonTemplate": "Request URI Path Parameter Problem in http-GET to retrieve resource by ID. Invalid/unsupported ID value format: {id}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "AGGREGATE_API_VALIDATION",
+    "code": "400.422-98",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Api Validations Failed. See errorDetail",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "API_VALIDATION",
+    "code": "400.422-98",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Api Validation Failed for {apiValidatorName}. Detail: {apiDetail}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "AGGREGATE_BUSINESS_VALIDATION",
+    "code": "400.422-99",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Business Rule Validations Failed. See errorDetail",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "BUSINESS_VALIDATION",
+    "code": "400.422-99",
+    "httpStatus": 400,
+    "reasonTemplate": "Unprocessable Payload - Business Rule Validation Failed for {bvrShortName}. Detail: {bvrDetail}",
+    "remedy": "Resubmit the request with valid/supported payload data."
+  },
+  {
+    "name": "MISSING_IF_MATCH_HEADER",
+    "code": "400.428",
+    "httpStatus": 428,
+    "reasonTemplate": "Not Acceptable. Missing/unsupported value in http-Request Header field: \"If-Match\"",
+    "remedy": "Resubmit the request with valid/supported If-Match header"
+  },
+  {
+    "name": "OTHER_BAD_REQUEST",
+    "code": "400.999",
+    "httpStatus": 400,
+    "reasonTemplate": "Bad Request. The request cannot be processed due to a client error not covered by a more specific error code.",
+    "remedy": "Resubmit the request with valid/supported Request URI and/or payload data."
+  },
+  {
+    "name": "INTERNAL_SYSTEM_ERROR",
+    "code": "500.001",
+    "httpStatus": 500,
+    "reasonTemplate": "Internal System Error. An Unexpected Error Occurred while executing Module specific Service Logic during accessing and/or context transformation of {attribute}, Error Message: {message}",
+    "remedy": "Internal Processing Failure - System. Please contact System Admin."
+  },
+  {
+    "name": "DATABASE_NOT_AVAILABLE",
+    "code": "500.100-503",
+    "httpStatus": 500,
+    "reasonTemplate": "Database Not Available. Cannot access database.",
+    "remedy": "Database Problem. Cannot access database. Please contact System Admin."
+  },
+  {
+    "name": "DATABASE_TIMEOUT",
+    "code": "500.100-504",
+    "httpStatus": 500,
+    "reasonTemplate": "Database Timeout Problem.",
+    "remedy": "Database Problem. Database Timeout Problem. Please contact System Admin."
+  },
+  {
+    "name": "DATABASE_PROCESSING",
+    "code": "500.100-999",
+    "httpStatus": 500,
+    "reasonTemplate": "Database Processing Problem. dbErrorCode: {errorCode}, dbErrorMessage: {message}",
+    "remedy": "Database Processing Problem."
+  },
+  {
+    "name": "KAFKA_NOT_AVAILABLE",
+    "code": "500.200-503",
+    "httpStatus": 500,
+    "reasonTemplate": "Message Streaming Platform Not Available. Cannot access Kafka.",
+    "remedy": "Message Streaming Platform Not Available. Cannot access Kafka. Please contact System Admin."
+  },
+  {
+    "name": "KAFKA_TIMEOUT",
+    "code": "500.200-504",
+    "httpStatus": 500,
+    "reasonTemplate": "Message Streaming Platform (Kafka) Timeout Problem.",
+    "remedy": "Message Streaming Problem. Message Streaming Platform Timeout Problem. Please contact System Admin."
+  },
+  {
+    "name": "KAFKA_PROCESSING",
+    "code": "500.200-999",
+    "httpStatus": 500,
+    "reasonTemplate": "Message Streaming Platform (Kafka) Processing Problem. errorCode: {errorCode}, errorMessage: {message}",
+    "remedy": "Message Streaming Platform (Kafka) Processing Problem"
+  },
+  {
+    "name": "DEPENDENT_WEB_SERVICE_RESPONSE_VALIDATION",
+    "code": "500.502-001",
+    "httpStatus": 500,
+    "reasonTemplate": "Dependent Web Service Response Validation Problem",
+    "remedy": "Dependent Web Service Problem. Dependent Web Service Response Validation Failed. Please contact System Admin."
+  },
+  {
+    "name": "DEPENDENT_WEB_SERVICE_NOT_AVAILABLE",
+    "code": "500.502-503",
+    "httpStatus": 500,
+    "reasonTemplate": "Dependent Web Service Not Available. Cannot access Dependent Web Service. Service-url: {serviceUrl}",
+    "remedy": "Dependent Web Service Problem. Cannot access Dependent Web Service. Please contact System Admin."
+  },
+  {
+    "name": "DEPENDENT_WEB_SERVICE_TIMEOUT",
+    "code": "500.502-504",
+    "httpStatus": 500,
+    "reasonTemplate": "Dependent Web Service Timeout Problem. Service-url: {serviceUrl}",
+    "remedy": "Dependent Web Service Problem. Dependent Web Service Timeout Problem. Please contact System Admin."
+  },
+  {
+    "name": "DEPENDENT_WEB_SERVICE_PROCESSING",
+    "code": "500.502-999",
+    "httpStatus": 500,
+    "reasonTemplate": "Dependent Web Service Processing Problem.",
+    "remedy": "Dependent Web Service Processing Problem"
+  },
+  {
+    "name": "API_VALIDATION_EXECUTION_FAILED",
+    "code": "500.522-98",
+    "httpStatus": 400,
+    "reasonTemplate": "Api Validation Rule Execution Failed. {apiValidatorName}. Detail: {failReason}",
+    "remedy": "Api Validation Rule Execution Failed. Please contact System Admin."
+  },
+  {
+    "name": "BUSINESS_VALIDATION_EXECUTION_FAILED",
+    "code": "500.522-99",
+    "httpStatus": 400,
+    "reasonTemplate": "Business Validation Rule Execution Failed. {bvrShortName}. Detail: {failReason}",
+    "remedy": "Business Validation Rule Execution Failed. Please contact System Admin."
+  }
+]
