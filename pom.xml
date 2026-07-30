@@ -4,7 +4,7 @@
   <groupId>org.opentmf.errors</groupId>
   <artifactId>opentmf-errors</artifactId>
   <name>opentmf-errors</name>
-  <version>1.0.0</version>
+  <version>1.0.1-SNAPSHOT</version>
 
   <packaging>pom</packaging>
   <modules>
@@ -300,7 +300,7 @@
     <url>https://github.com/opentmf/opentmf-errors</url>
     <connection>scm:git:git@github.com:opentmf/opentmf-errors.git</connection>
     <developerConnection>scm:git:git@github.com:opentmf/opentmf-errors.git</developerConnection>
-    <tag>opentmf-errors-1.0.0</tag>
+    <tag>HEAD</tag>
   </scm>
 
 </project>
