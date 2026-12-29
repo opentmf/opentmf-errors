@@ -25,6 +25,12 @@ All notable changes to this project will be documented in this file.
 - Built against Spring Boot 4.2.1 (Spring Framework 7.1.1), before 4.1.0. The
   build requires Maven 3.10.2 or a later 3.10.x.
 
+### Fixed
+
+- The OAS fragment, the Javadoc and the README described every code as
+  `NNN.NNN-VV`. The last part is optional and has one to three digits. No code
+  changed.
+
 ## [1.0.0] - 2026-07-29
 
 ### Added

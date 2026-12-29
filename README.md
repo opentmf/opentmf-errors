@@ -33,7 +33,7 @@ release on); without the BOM, add explicit versions.
 
 ```java
 public interface ErrorCode {
-  String code();            // "400.422-99" — the NNN.NNN-VV wire value
+  String code();            // the wire value: "400.404" or "400.422-99"
   int httpStatus();         // plain int; no framework types
   String reasonTemplate();  // "... Failed for {bvrShortName}. Detail: {bvrDetail}"
   String remedy();          // the actionable "message" text

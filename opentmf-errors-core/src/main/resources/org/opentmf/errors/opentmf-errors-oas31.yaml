@@ -16,15 +16,17 @@ components:
       type: object
       description: >-
         TMF-style error body. Both `code` and `status` carry the registry wire
-        value (`NNN.NNN-VV`); the HTTP response status is defined by the
-        registry entry, not by these fields.
+        value: two numbers (`400.404`), or three where the catalog divides a
+        case further (`400.422-98`). The first two have three digits, the third
+        has one to three. The HTTP response status is defined by the registry
+        entry, not by these fields.
       required:
         - code
         - reason
       properties:
         code:
           type: string
-          description: Registry error code, e.g. "400.422-99".
+          description: Registry error code, e.g. "400.404" or "400.422-99".
           examples:
             - "400.422-99"
         reason:
@@ -90,6 +92,6 @@ components:
           description: URI identifying the specific occurrence.
         code:
           type: string
-          description: Registry error code, e.g. "400.422-99".
+          description: Registry error code, e.g. "400.404" or "400.422-99".
           examples:
             - "400.422-99"
