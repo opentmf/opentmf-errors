@@ -39,38 +39,6 @@ final class ServletErrorAnswers {
     return new Advice();
   }
 
-  /** A linkage error is caught too: it is how a Spring version that does not fit shows itself. */
-  private void countSafely(Object body, ServerHttpResponse response) {
-    try {
-      count(body, response);
-    } catch (RuntimeException | LinkageError e) {
-      if (failureLogged.compareAndSet(false, true)) {
-        log.warn("Error answers are not counted: counting failed", e);
-      }
-    }
-  }
-
-  /** The status is set on the servlet response before the body is written. */
-  private void count(Object body, ServerHttpResponse response) {
-    if (!(response instanceof ServletServerHttpResponse servletResponse)) {
-      return;
-    }
-    if (body instanceof ProblemDetail problem) {
-      meter.record(servletResponse.getServletResponse().getStatus(), codeOf(problem));
-    } else if (body instanceof TmfError error) {
-      meter.record(servletResponse.getServletResponse().getStatus(), error.getCode());
-    }
-  }
-
-  private static String codeOf(ProblemDetail problem) {
-    Map<String, Object> properties = problem.getProperties();
-    Object code = properties == null ? null : properties.get("code");
-    if (code == null) {
-      return null;
-    }
-    return code instanceof String text ? text : ErrorAnswerMeter.OTHER_CODE;
-  }
-
   /**
    * An inner class on purpose, not a static one: a component scan that covers this package skips
    * inner classes, so only the auto-configuration can register the advice. It runs first, to see
@@ -96,6 +64,38 @@ final class ServletErrorAnswers {
         ServerHttpResponse response) {
       countSafely(body, response);
       return body;
+    }
+
+    /** A linkage error is caught too: it is how a Spring version that does not fit shows itself. */
+    private void countSafely(Object body, ServerHttpResponse response) {
+      try {
+        count(body, response);
+      } catch (RuntimeException | LinkageError e) {
+        if (failureLogged.compareAndSet(false, true)) {
+          log.warn("Error answers are not counted: counting failed", e);
+        }
+      }
+    }
+
+    /** The status is set on the servlet response before the body is written. */
+    private void count(Object body, ServerHttpResponse response) {
+      if (!(response instanceof ServletServerHttpResponse servletResponse)) {
+        return;
+      }
+      if (body instanceof ProblemDetail problem) {
+        meter.count(servletResponse.getServletResponse().getStatus(), codeOf(problem));
+      } else if (body instanceof TmfError error) {
+        meter.count(servletResponse.getServletResponse().getStatus(), error.getCode());
+      }
+    }
+
+    private static String codeOf(ProblemDetail problem) {
+      Map<String, Object> properties = problem.getProperties();
+      Object code = properties == null ? null : properties.get("code");
+      if (code == null) {
+        return null;
+      }
+      return code instanceof String text ? text : ErrorAnswerMeter.OTHER_CODE;
     }
   }
 }

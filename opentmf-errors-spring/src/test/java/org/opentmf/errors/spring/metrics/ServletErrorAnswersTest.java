@@ -107,7 +107,7 @@ class ServletErrorAnswersTest {
     }
 
     @Override
-    public void record(int status, String code) {
+    public void count(int status, String code) {
       if (failure instanceof Error error) {
         throw error;
       }

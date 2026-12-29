@@ -31,9 +31,9 @@ class ErrorAnswerMeterTest {
 
   @Test
   void countsByStatusAndCode() {
-    meter.record(409, "400.409-14");
-    meter.record(409, "400.409-14");
-    meter.record(404, "400.404");
+    meter.count(409, "400.409-14");
+    meter.count(409, "400.409-14");
+    meter.count(404, "400.404");
 
     assertThat(count("409", "400.409-14")).isEqualTo(2);
     assertThat(count("404", "400.404")).isEqualTo(1);
@@ -42,8 +42,8 @@ class ErrorAnswerMeterTest {
 
   @Test
   void theSameCodeWithTwoStatusesIsTwoSeries() {
-    meter.record(400, "400.422-99");
-    meter.record(422, "400.422-99");
+    meter.count(400, "400.422-99");
+    meter.count(422, "400.422-99");
 
     assertThat(count("400", "400.422-99")).isEqualTo(1);
     assertThat(count("422", "400.422-99")).isEqualTo(1);
@@ -51,7 +51,7 @@ class ErrorAnswerMeterTest {
 
   @Test
   void anAnswerWithoutACodeIsNone() {
-    meter.record(503, null);
+    meter.count(503, null);
 
     assertThat(count("503", "none")).isEqualTo(1);
   }
@@ -74,7 +74,7 @@ class ErrorAnswerMeterTest {
         "٤٠٠.٤٠٤"
       })
   void aCodeWithoutTheCatalogShapeIsOther(String code) {
-    meter.record(400, code);
+    meter.count(400, code);
 
     assertThat(codes()).containsExactly("other");
   }
@@ -82,7 +82,7 @@ class ErrorAnswerMeterTest {
   @ParameterizedTest
   @EnumSource(CommonErrorCode.class)
   void everyCodeOfTheCatalogHasTheShape(CommonErrorCode code) {
-    meter.record(400, code.code());
+    meter.count(400, code.code());
 
     assertThat(codes()).containsExactly(code.code());
   }
@@ -90,7 +90,7 @@ class ErrorAnswerMeterTest {
   @ParameterizedTest
   @ValueSource(ints = {-1, 0, 100, 200, 204, 302, 399, 600, 999})
   void aStatusThatIsNoErrorIsNotCounted(int status) {
-    meter.record(status, "200.200-99");
+    meter.count(status, "200.200-99");
 
     assertThat(registry.getMeters()).isEmpty();
   }
@@ -98,7 +98,7 @@ class ErrorAnswerMeterTest {
   @ParameterizedTest
   @ValueSource(ints = {400, 599})
   void theErrorStatusesAreCountedToTheirEdges(int status) {
-    meter.record(status, "400.404");
+    meter.count(status, "400.404");
 
     assertThat(count(String.valueOf(status), "400.404")).isEqualTo(1);
   }
@@ -107,11 +107,11 @@ class ErrorAnswerMeterTest {
   void codesBeyondTheLimitAreOtherAndTheKnownOnesGoOn() {
     ErrorAnswerMeter small = new ErrorAnswerMeter(registry, 2);
 
-    small.record(409, "400.409-01");
-    small.record(409, "400.409-02");
-    small.record(409, "400.409-03");
-    small.record(409, "400.409-04");
-    small.record(409, "400.409-01");
+    small.count(409, "400.409-01");
+    small.count(409, "400.409-02");
+    small.count(409, "400.409-03");
+    small.count(409, "400.409-04");
+    small.count(409, "400.409-01");
 
     assertThat(count("409", "400.409-01")).isEqualTo(2);
     assertThat(count("409", "400.409-02")).isEqualTo(1);
@@ -123,8 +123,8 @@ class ErrorAnswerMeterTest {
   void aCodeCountsOncePerStatusTowardsTheLimit() {
     ErrorAnswerMeter small = new ErrorAnswerMeter(registry, 1);
 
-    small.record(400, "400.422-99");
-    small.record(422, "400.422-99");
+    small.count(400, "400.422-99");
+    small.count(422, "400.422-99");
 
     assertThat(count("400", "400.422-99")).isEqualTo(1);
     assertThat(count("422", "other")).isEqualTo(1);
@@ -134,11 +134,11 @@ class ErrorAnswerMeterTest {
   void noneAndOtherDoNotUseUpTheLimit() {
     ErrorAnswerMeter small = new ErrorAnswerMeter(registry, 1);
 
-    small.record(503, null);
-    small.record(400, "not a code");
-    small.record(409, "400.409");
-    small.record(404, "400.404");
-    small.record(503, null);
+    small.count(503, null);
+    small.count(400, "not a code");
+    small.count(409, "400.409");
+    small.count(404, "400.404");
+    small.count(503, null);
 
     assertThat(count("409", "400.409")).isEqualTo(1);
     assertThat(count("404", "other")).isEqualTo(1);
@@ -156,7 +156,7 @@ class ErrorAnswerMeterTest {
             threads.submit(
                 () ->
                     IntStream.range(0, 1000)
-                        .forEach(i -> small.record(409, String.format("400.409-%03d", i)))));
+                        .forEach(i -> small.count(409, String.format("400.409-%03d", i)))));
       }
       for (Future<?> one : running) {
         one.get();
@@ -193,8 +193,8 @@ class ErrorAnswerMeterTest {
 
     assertThatCode(
             () -> {
-              meter.record(404, "400.404");
-              meter.record(404, "400.404");
+              meter.count(404, "400.404");
+              meter.count(404, "400.404");
             })
         .doesNotThrowAnyException();
     assertThat(registry.getMeters()).isEmpty();
@@ -202,7 +202,7 @@ class ErrorAnswerMeterTest {
 
   @Test
   void theLabelsAreStatusAndCodeOnly() {
-    meter.record(404, "400.404");
+    meter.count(404, "400.404");
 
     assertThat(registry.getMeters().get(0).getId().getTags())
         .containsExactlyInAnyOrder(Tag.of("status", "404"), Tag.of("code", "400.404"));
