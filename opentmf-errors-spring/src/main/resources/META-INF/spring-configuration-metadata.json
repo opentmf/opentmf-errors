@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {
+      "name": "opentmf.errors.metrics",
+      "type": "org.opentmf.errors.spring.metrics.ErrorMetricsProperties",
+      "sourceType": "org.opentmf.errors.spring.metrics.ErrorMetricsProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "opentmf.errors.metrics.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether error answers are counted by status and error code.",
+      "sourceType": "org.opentmf.errors.spring.metrics.ErrorMetricsProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "opentmf.errors.metrics.max-codes",
+      "type": "java.lang.Integer",
+      "description": "How many different pairs of status and error code keep their code as a label before further ones are counted as other.",
+      "sourceType": "org.opentmf.errors.spring.metrics.ErrorMetricsProperties",
+      "defaultValue": 80
+    }
+  ]
+}

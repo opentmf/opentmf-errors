@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-12-29
+
+### Added
+
+- `opentmf-errors-spring`: an optional counter of a service's error answers,
+  `opentmf.errors.answers`, by the HTTP status that was sent (`status`) and the
+  error code in the body (`code`). It is off unless
+  `opentmf.errors.metrics.enabled=true` and needs a Micrometer registry. In a
+  Spring MVC service every `ProblemDetail` and `TmfError` answer is counted
+  without a call; `ErrorAnswerMeter.record(status, code)` is for answers written
+  elsewhere. The number of codes used as a label is limited by
+  `opentmf.errors.metrics.max-codes` (80 by default); see the README.
+
+  A consumer that sets nothing sees no change: no bean, no meter. The new
+  dependencies (`micrometer-core`, `spring-webmvc`,
+  `spring-boot-autoconfigure`) are optional and are not passed on;
+  `spring-web` stays the only mandatory Spring dependency.
+
 ## [1.0.0] - 2026-07-29
 
 ### Added
