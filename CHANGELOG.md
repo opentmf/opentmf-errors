@@ -11,7 +11,7 @@ All notable changes to this project will be documented in this file.
   error code in the body (`code`). It is off unless
   `opentmf.errors.metrics.enabled=true` and needs a Micrometer registry. In a
   Spring MVC service every `ProblemDetail` and `TmfError` answer is counted
-  without a call; `ErrorAnswerMeter.record(status, code)` is for answers written
+  without a call; `ErrorAnswerMeter.count(status, code)` is for answers written
   elsewhere. The number of codes used as a label is limited by
   `opentmf.errors.metrics.max-codes` (80 by default); see the README.
 
@@ -19,6 +19,11 @@ All notable changes to this project will be documented in this file.
   dependencies (`micrometer-core`, `spring-webmvc`,
   `spring-boot-autoconfigure`) are optional and are not passed on;
   `spring-web` stays the only mandatory Spring dependency.
+
+### Changed
+
+- Built against Spring Boot 4.2.1 (Spring Framework 7.1.1), before 4.1.0. The
+  build requires Maven 3.10.2 or a later 3.10.x.
 
 ## [1.0.0] - 2026-07-29
 
