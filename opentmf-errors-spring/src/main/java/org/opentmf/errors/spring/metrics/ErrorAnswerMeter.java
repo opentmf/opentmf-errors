@@ -14,7 +14,7 @@ import org.apache.commons.logging.LogFactory;
  * (the HTTP status that was sent) and {@code code} (the {@code ErrorCode} value in the body).
  *
  * <p>In a Spring MVC service every {@code ProblemDetail} and {@code TmfError} a controller or an
- * exception handler answers with is counted without a call. {@link #record} is for the answers
+ * exception handler answers with is counted without a call. {@link #count} is for the answers
  * that path does not see: a body type of the service's own, an answer written by the servlet
  * container or a filter, a reactive service.
  *
@@ -39,7 +39,7 @@ public class ErrorAnswerMeter {
   private static final Log log = LogFactory.getLog(ErrorAnswerMeter.class);
 
   private static final Pattern CATALOG_SHAPE =
-      Pattern.compile("[0-9]{3}\\.[0-9]{3}(-[0-9]{1,3})?");
+      Pattern.compile("\\d{3}\\.\\d{3}(-\\d{1,3})?");
 
   private final MeterRegistry registry;
   private final int maxCodes;
@@ -71,7 +71,7 @@ public class ErrorAnswerMeter {
    * @param status the HTTP status that is sent, which may differ from the code's own
    * @param code the code in the body, or {@code null} when it has none
    */
-  public void record(int status, String code) {
+  public void count(int status, String code) {
     if (status < 400 || status > 599) {
       return;
     }

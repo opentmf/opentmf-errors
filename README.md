@@ -138,7 +138,7 @@ answer of a reactive service. Count those with one call:
 ```java
 private final ObjectProvider<ErrorAnswerMeter> meter; // absent when switched off
 
-meter.ifAvailable(m -> m.record(status, code)); // code may be null
+meter.ifAvailable(m -> m.count(status, code)); // code may be null
 ```
 
 ### The limit on codes
