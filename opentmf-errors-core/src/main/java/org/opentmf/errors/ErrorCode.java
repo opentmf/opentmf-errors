@@ -16,9 +16,9 @@ import java.util.Map;
 public interface ErrorCode {
 
   /**
-   * The wire value of this error code, e.g. {@code "400.422-99"}. The format is
-   * {@code NNN.NNN-VV}: the leading segment names the actual HTTP status class, the middle segment
-   * the semantic, and the optional suffix the variant.
+   * The wire value of this error code, e.g. {@code "400.404"} or {@code "400.422-99"}. The leading
+   * segment names the actual HTTP status class, the middle one the semantic (three digits each),
+   * and the optional suffix of one to three digits the variant.
    */
   String code();
 
