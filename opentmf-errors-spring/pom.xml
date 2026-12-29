@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.opentmf.errors</groupId>
     <artifactId>opentmf-errors</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.1.0-SNAPSHOT</version>
   </parent>
 
   <artifactId>opentmf-errors-spring</artifactId>
@@ -13,7 +13,8 @@
 
   <description>
     Optional rendering layer: ErrorCode to Spring ProblemDetail and to the
-    TMF-style Error body. Depends on spring-web only.
+    TMF-style Error body, and an optional counter of the error answers by
+    status and code. The only mandatory Spring dependency is spring-web.
   </description>
 
   <dependencies>
@@ -31,10 +32,42 @@
       <artifactId>jackson-annotations</artifactId>
     </dependency>
 
+    <!-- The error answer counter. Optional: a consumer without them gets no meter and no error. -->
+    <dependency>
+      <groupId>io.micrometer</groupId>
+      <artifactId>micrometer-core</artifactId>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-autoconfigure</artifactId>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
     <!-- Test Scope Dependencies -->
     <dependency>
       <groupId>tools.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-test</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
