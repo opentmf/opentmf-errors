@@ -255,6 +255,21 @@ class ErrorMetricsAutoConfigurationTest {
   }
 
   @Test
+  void aMeterThatThrowsLeavesTheAnswerAsItIs() {
+    enabled
+        .withBean(
+            ErrorAnswerMeter.class,
+            () -> new ServletErrorAnswersTest.ThrowingMeter(new IllegalStateException("refuses")))
+        .run(
+            context -> {
+              MockHttpServletResponse answer = answerOf(context, "/problem");
+
+              assertThat(answer.getStatus()).isEqualTo(404);
+              assertThat(answer.getContentAsString()).contains("\"code\":\"400.404\"");
+            });
+  }
+
+  @Test
   void theLimitIsAProperty() {
     enabled
         .withPropertyValues("opentmf.errors.metrics.max-codes=1")

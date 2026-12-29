@@ -149,7 +149,12 @@ counted as `other`, so a message, a path or a token can never become a label.
 
 The first **80** different pairs of status and code keep their code. Every
 further pair is counted as `other` under its status. A service therefore has at
-most 80 series, plus one `other` and one `none` per error status.
+most 80 series, plus one `other` and one `none` per error status. The status
+itself is not capped: it is whatever error status, 400 to 599, the service
+sends.
+
+A series appears with its first error answer, not at start, so an alert has to
+cope with a series that does not exist yet.
 
 A service that answers with more codes than the limit loses detail, not counts:
 
